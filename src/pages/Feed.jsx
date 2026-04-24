@@ -1,4 +1,5 @@
-import React , {useState} from 'react'
+import React , {useState ,useEffect} from 'react'
+import axios from 'axios'
 
 const Feed = () => {
 
@@ -9,6 +10,15 @@ const Feed = () => {
                                     caption:"Beautiful scenery",
                         }
             ])
+
+            useEffect(() => {
+              
+          axios.get("http://localhost:3000/posts")
+          .then((res)=>{
+            console.log(res.data)
+          })
+            }, [])
+            
   return (
     <section className='feed-section'>
            {
